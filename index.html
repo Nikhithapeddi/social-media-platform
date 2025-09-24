@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connectify - Social Media Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4a69bd;
+            --primary-dark: #1e3799;
+            --secondary: #f8c291;
+            --light: #f0f2f5;
+            --dark: #1c1e21;
+            --gray: #65676b;
+            --success: #78e08f;
+            --danger: #e55039;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background-color: var(--light);
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            color: var(--gray);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        /* Main Content Layout */
+        .main-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 5%;
+            gap: 20px;
+        }
+        
+        /* Left Sidebar */
+        .left-sidebar {
+            flex: 0 0 280px;
+            position: sticky;
+            top: 70px;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+        }
+        
+        .sidebar-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            padding-left: 10px;
+        }
+        
+        .sidebar-menu li:hover {
+            background-color: var(--light);
+        }
+        
+        .sidebar-menu i {
+            width: 25px;
+            color: var(--primary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            max-width: 680px;
+        }
+        
+        .create-post {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .create-post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .create-post-input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+        
+        .create-post-input:hover {
+            background-color: var(--light);
+        }
+        
+        .create-post-actions {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px 15px;
+            border-radius: 8px;
+        }
+        
+        .post-action:hover {
+            background-color: var(--light);
+        }
+        
+        /* Post Styles */
+        .post {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .post-user-info h3 {
+            font-size: 16px;
+        }
+        
+        .post-user-info span {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+        }
+        
+        .post-image {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 10px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .post-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px 15px;
+            border-radius: 8px;
+        }
+        
+        .post-btn:hover {
+            background-color: var(--light);
+        }
+        
+        /* Right Sidebar */
+        .right-sidebar {
+            flex: 0 0 300px;
+            position: sticky;
+            top: 70px;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+        }
+        
+        .friend-requests h3, .suggestions h3 {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+        
+        .friend-request, .suggestion {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .friend-request-info, .suggestion-info {
+            flex: 1;
+        }
+        
+        .friend-request-info h4, .suggestion-info h4 {
+            font-size: 14px;
+        }
+        
+        .friend-request-info span, .suggestion-info span {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .action-btns {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .events-list {
+            list-style: none;
+        }
+        
+        .event {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .event-date {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .event-title {
+            font-weight: 600;
+            margin: 5px 0;
+        }
+        
+        .event-details {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 500px;
+            max-width: 90%;
+            padding: 20px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-body textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: none;
+            margin-bottom: 15px;
+            min-height: 150px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .right-sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 800px) {
+            .left-sidebar {
+                display: none;
+            }
+            
+            .header-container {
+                padding: 10px;
+            }
+            
+            .search-bar {
+                margin: 0 10px;
+            }
+            
+            .main-container {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <span>Connectify</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search Connectify">
+            </div>
+            
+            <div class="nav-icons">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-envelope"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="avatar">
+                <span>JohnDoe</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <div class="sidebar-card">
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="avatar">
+                    <div>
+                        <h3>John Doe</h3>
+                        <span>@johndoe</span>
+                    </div>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li>
+                        <i class="fas fa-user-friends"></i>
+                        <span>Friends</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-users"></i>
+                        <span>Groups</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-calendar"></i>
+                        <span>Events</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-bookmark"></i>
+                        <span>Saved</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-history"></i>
+                        <span>Memories</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3>Your Shortcuts</h3>
+                <ul class="sidebar-menu">
+                    <li>
+                        <i class="fas fa-gamepad"></i>
+                        <span>Gaming</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-store"></i>
+                        <span>Marketplace</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-film"></i>
+                        <span>Videos</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="create-post">
+                <div class="create-post-header">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="avatar">
+                    <input type="text" class="create-post-input" placeholder="What's on your mind, John?">
+                </div>
+                
+                <div class="create-post-actions">
+                    <div class="post-action">
+                        <i class="fas fa-video" style="color: #e74c3c;"></i>
+                        <span>Live Video</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="fas fa-photo-video" style="color: #27ae60;"></i>
+                        <span>Photo/Video</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="fas fa-laugh" style="color: #f39c12;"></i>
+                        <span>Feeling/Activity</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User" class="avatar">
+                        <div class="post-user-info">
+                            <h3>Sarah Johnson</h3>
+                            <span>2 hours ago</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+                
+                <div class="post-content">
+                    <p>Just finished hiking at the beautiful Blue Mountains! The view was absolutely breathtaking 🏞</p>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" alt="Post image" class="post-image">
+                
+                <div class="post-stats">
+                    <div>
+                        <i class="fas fa-thumbs-up"></i>
+                        <span>245</span>
+                    </div>
+                    <div>
+                        <span>78 comments • 32 shares</span>
+                    </div>
+                </div>
+                
+                <div class="post-actions">
+                    <div class="post-btn">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-btn">
+                        <i class="fas fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-btn">
+                        <i class="fas fa-share"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="User" class="avatar">
+                        <div class="post-user-info">
+                            <h3>Mike Thompson</h3>
+                            <span>Yesterday at 15:30</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+                
+                <div class="post-content">
+                    <p>Check out this new recipe I tried today! Homemade pasta with fresh basil and tomatoes from my garden 🍝</p>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" alt="Post image" class="post-image">
+                
+                <div class="post-stats">
+                    <div>
+                        <i class="fas fa-thumbs-up"></i>
+                        <span>189</span>
+                    </div>
+                    <div>
+                        <span>45 comments • 18 shares</span>
+                    </div>
+                </div>
+                
+                <div class="post-actions">
+                    <div class="post-btn">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-btn">
+                        <i class="fas fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-btn">
+                        <i class="fas fa-share"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <div class="sidebar-card">
+                <h3>Friend Requests</h3>
+                
+                <div class="friend-request">
+                    <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="User" class="avatar">
+                    <div class="friend-request-info">
+                        <h4>Emma Wilson</h4>
+                        <span>5 mutual friends</span>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-primary">Confirm</button>
+                        <button class="btn btn-secondary">Delete</button>
+                    </div>
+                </div>
+                
+                <div class="friend-request">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="User" class="avatar">
+                    <div class="friend-request-info">
+                        <h4>David Chen</h4>
+                        <span>2 mutual friends</span>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-primary">Confirm</button>
+                        <button class="btn btn-secondary">Delete</button>
+                    </div>
+                </div>
+                
+                <div class="see-all">
+                    <a href="#">See all</a>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3>Suggestions</h3>
+                
+                <div class="suggestion">
+                    <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="User" class="avatar">
+                    <div class="suggestion-info">
+                        <h4>Lisa Taylor</h4>
+                        <span>8 mutual friends</span>
+                    </div>
+                    <button class="btn btn-primary">Add Friend</button>
+                </div>
+                
+                <div class="suggestion">
+                    <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="User" class="avatar">
+                    <div class="suggestion-info">
+                        <h4>Robert Kim</h4>
+                        <span>3 mutual friends</span>
+                    </div>
+                    <button class="btn btn-primary">Add Friend</button>
+                </div>
+                
+                <div class="suggestion">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="avatar">
+                    <div class="suggestion-info">
+                        <h4>Mia Rodriguez</h4>
+                        <span>6 mutual friends</span>
+                    </div>
+                    <button class="btn btn-primary">Add Friend</button>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3>Upcoming Events</h3>
+                
+                <ul class="events-list">
+                    <li class="event">
+                        <div class="event-date">Jun 25, 2023 • 2:00 PM</div>
+                        <div class="event-title">Tech Conference 2023</div>
+                        <div class="event-details">San Francisco, CA</div>
+                    </li>
+                    <li class="event">
+                        <div class="event-date">Jul 12, 2023 • 7:00 PM</div>
+                        <div class="event-title">John's Birthday Party</div>
+                        <div class="event-details">Downtown Lounge</div>
+                    </li>
+                    <li class="event">
+                        <div class="event-date">Aug 5, 2023 • 10:00 AM</div>
+                        <div class="event-title">Community Charity Run</div>
+                        <div class="event-details">Central Park</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Post Modal -->
+    <div class="modal" id="create-post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Post</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <textarea placeholder="What's on your mind?"></textarea>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-secondary">Cancel</button>
+                    <button class="btn btn-primary">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('create-post-modal');
+        const createPostInput = document.querySelector('.create-post-input');
+        const closeModal = document.querySelector('.close-modal');
+        
+        createPostInput.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+        
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Like functionality
+        const likeButtons = document.querySelectorAll('.post-btn');
+        likeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.querySelector('span').textContent === 'Like') {
+                    this.innerHTML = '<i class="fas fa-thumbs-up" style="color: #4a69bd;"></i><span>Liked</span>';
+                }
+            });
+        });
+        
+        // Friend request functionality
+        const confirmButtons = document.querySelectorAll('.btn-primary');
+        confirmButtons.forEach(button => {
+            if (button.textContent === 'Confirm') {
+                button.addEventListener('click', function() {
+                    const request = this.parentElement.parentElement;
+                    request.style.opacity = '0';
+                    setTimeout(() => {
+                        request.remove();
+                    }, 300);
+                });
+            }
+        });
+        
+        const deleteButtons = document.querySelectorAll('.btn-secondary');
+        deleteButtons.forEach(button => {
+            if (button.textContent === 'Delete') {
+                button.addEventListener('click', function() {
+                    const request = this.parentElement.parentElement;
+                    request.style.opacity = '0';
+                    setTimeout(() => {
+                        request.remove();
+                    }, 300);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
